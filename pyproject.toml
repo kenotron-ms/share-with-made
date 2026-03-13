@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "share-with-made"
+version = "0.1.0"
+description = "Add MADE team members as collaborators to a GitHub repo"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+share-with-made = "share_with_made.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/share_with_made"]
