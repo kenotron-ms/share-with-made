@@ -36,8 +36,10 @@ def fetch_team_json() -> dict:
         ".content",
     )
     # GitHub API returns base64 with embedded newlines
-    content = base64.b64decode(raw.replace("\n", "")).decode("utf-8")
-    return json.loads(content)
+    content = base64.b64decode(raw.replace("\n", "")).decode("utf-8").strip()
+    # Use raw_decode to tolerate any trailing junk after the root object
+    obj, _ = json.JSONDecoder().raw_decode(content)
+    return obj
 
 
 def extract_handles(obj: object) -> set[str]:
